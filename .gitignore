@@ -1,0 +1,21 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration containing credentials
+config.local.php
+config/database.local.php
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor-specific settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
