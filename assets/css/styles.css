@@ -1,0 +1,44 @@
+/* Application color palette */
+:root {
+    --app-background: #15191f;
+    --app-surface: #21262d;
+    --app-border: #30363d;
+    --app-accent: #8ab4f8;
+}
+
+/* Page layout */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--app-background);
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation */
+.navbar {
+    border-bottom: 1px solid var(--app-border);
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+/* Links */
+a {
+    color: var(--app-accent);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--app-border);
+}
