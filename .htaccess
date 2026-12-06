@@ -1,0 +1,13 @@
+# Disable directory listings
+Options -Indexes
+
+# Block access to hidden files and directories
+RedirectMatch 404 "(^|/)\.(?!well-known(?:/|$))"
+
+# Block direct access to internal application directories
+RedirectMatch 404 "(?i)^/(config|database|includes)(/|$)"
+
+# Block access to project documentation and SQL files
+<FilesMatch "(?i)\.(md|sql|ini|log|env)$">
+    Require all denied
+</FilesMatch>
