@@ -32,6 +32,9 @@ The application is being developed as the final portfolio project for CSC322 –
 - Custom dark theme with responsive page layout
 - Apache configuration restricting public access to internal project files
 - Disabled directory listings
+- Relational MySQL database schema with foreign key constraints
+- Separate database configuration and credential protection
+- Reusable PDO database connection with native prepared statement support
 
 ## Planned Features
 
@@ -64,11 +67,14 @@ The application is being developed as the final portfolio project for CSC322 –
 ### Backend
 
 - PHP
-- PDO for database access (planned)
+- PDO for database access
 
 ### Database
 
-- MySQL (planned)
+- MySQL
+- InnoDB storage engine
+- Relational tables with foreign key constraints
+- UTF-8 character encoding (utf8mb4)
 
 ### Development Tools
 
@@ -88,7 +94,12 @@ vehicle-maintenance-tracker/
 ├── assets/
 │   └── css/
 │       └── styles.css
+├── config/
+│   └── database.example.php
+├── database/
+│   └── schema.sql
 ├── includes/
+│   ├── database.php
 │   ├── header.php
 │   └── footer.php
 ├── .gitignore
@@ -98,12 +109,14 @@ vehicle-maintenance-tracker/
 ```
 
 - `assets/` – Client-side resources, including custom stylesheets.
-- `includes/` – Shared PHP layouts and reusable application components.
+- `config/` – Database configuration templates and environment-specific configuration.
+- `database/` – SQL schema and database installation resources.
+- `includes/` – Shared PHP layouts, database connectivity, and reusable application components.
 - `.gitignore` – Excludes local configuration files and unnecessary files from version control.
 - `.htaccess` – Configures Apache access restrictions and disables directory listings.
 - `index.php` – Main application entry point.
 
-Additional directories and files will be added as development progresses.
+The `config/database.local.php` file is created during installation and is excluded from version control to protect database credentials.
 
 ## Installation
 
@@ -140,7 +153,37 @@ The application is currently being developed using the following configuration:
 7. Start the Apache and MySQL servers.
 8. Open `http://localhost/` in a web browser.
 
-Database installation and configuration instructions will be added once the database implementation is complete.
+### Database Setup
+
+1. Ensure the Apache and MySQL servers are running in MAMP.
+2. Open phpMyAdmin at `http://localhost/phpMyAdmin5/`.
+3. Create a database named `vehicle_maintenance_tracker`.
+4. Select `utf8mb4_unicode_ci` as the database collation.
+5. Select the newly created database and open the Import tab.
+6. Import `database/schema.sql`.
+7. Verify that the `users`, `vehicles`, and `maintenance_records` tables were created.
+
+### Database Configuration
+
+1. Copy `config/database.example.php` to `config/database.local.php`.
+2. Update the configuration values to match your database environment.
+3. Save the configuration file.
+
+The default local MAMP configuration uses the following settings:
+
+| Setting | Value |
+| --- | --- |
+| Host | localhost |
+| Port | 3306 |
+| Database | vehicle_maintenance_tracker |
+| Username | root |
+| Character Set | utf8mb4 |
+
+Use the password configured for your local MySQL account.
+
+The application establishes database connections through the `getDatabaseConnection()` function in `includes/database.php`.
+
+**Security:** Never commit `config/database.local.php` or production database credentials to version control. The local configuration file is excluded through `.gitignore`.
 
 ## Usage
 
