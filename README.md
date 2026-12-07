@@ -1,4 +1,3 @@
-
 # Vehicle Maintenance Tracker
 
 A web-based application for managing vehicles and tracking maintenance and repair history.
@@ -13,6 +12,27 @@ The application is being developed as the final portfolio project for CSC322 –
 
 **Status:** In Development
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Implemented Features](#implemented-features)
+- [Planned Features](#planned-features)
+- [Technologies](#technologies)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Development Workflow](#development-workflow)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Implemented Features
+
+- Reusable PHP header and footer
+- Bootstrap integration with Subresource Integrity (SRI)
+- Custom dark theme with responsive page layout
+- Apache configuration restricting public access to internal project files
+- Disabled directory listings
+
 ## Planned Features
 
 - User registration and authentication
@@ -21,6 +41,7 @@ The application is being developed as the final portfolio project for CSC322 –
 - Record and manage vehicle maintenance history
 - Categorize maintenance and repair records
 - Track vehicle mileage
+- User-specific data access and ownership validation
 - Responsive interface for desktop and mobile devices
 
 ### Potential Enhancements
@@ -29,47 +50,114 @@ The application is being developed as the final portfolio project for CSC322 –
 - Maintenance due indicators
 - Service history filtering
 - Maintenance expense summaries
-
+- Automated deployment using GitHub Actions
 
 ## Technologies
 
 ### Frontend
+
 - HTML5
 - CSS3
-- Bootstrap
+- Bootstrap 5.3.9
 - JavaScript
 
 ### Backend
+
 - PHP
-- PDO for database access
+- PDO for database access (planned)
 
 ### Database
-- MySQL
+
+- MySQL (planned)
 
 ### Development Tools
+
 - Visual Studio Code
 - Git and GitHub
-- MAMP (local development)
+- MAMP
+- phpMyAdmin
 
-## Table of Contents
+### Planned Hosting
 
-- [Overview](#overview)
-- [Planned Features](#planned-features)
-- [Technologies](#technologies)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
+- InfinityFree
+
+## Project Structure
+
+```text
+vehicle-maintenance-tracker/
+├── assets/
+│   └── css/
+│       └── styles.css
+├── includes/
+│   ├── header.php
+│   └── footer.php
+├── .gitignore
+├── .htaccess
+├── index.php
+└── README.md
+```
+
+- `assets/` – Client-side resources, including custom stylesheets.
+- `includes/` – Shared PHP layouts and reusable application components.
+- `.gitignore` – Excludes local configuration files and unnecessary files from version control.
+- `.htaccess` – Configures Apache access restrictions and disables directory listings.
+- `index.php` – Main application entry point.
+
+Additional directories and files will be added as development progresses.
 
 ## Installation
 
-Installation instructions will be added as development progresses.
+### Prerequisites
 
-The application will require a PHP-compatible web server and a MySQL database.
+- Apache web server
+- PHP
+- MySQL
+- Git
+
+MAMP is recommended for local development because it provides Apache, PHP, MySQL, and phpMyAdmin in a single installation.
+
+### Local Development Environment
+
+The application is currently being developed using the following configuration:
+
+| Component | Configuration |
+| --- | --- |
+| Web Server | Apache 2.4.33 |
+| PHP | 8.4.27 |
+| MySQL | 5.7.24 |
+| phpMyAdmin | 5.2.2 |
+| Apache Port | 80 |
+| MySQL Port | 3306 |
+
+### Local Setup
+
+1. Clone the repository.
+2. Download and install [MAMP](https://www.mamp.info/en/downloads/).
+3. Open MAMP and navigate to Preferences.
+4. Configure Apache to use port 80 and MySQL to use port 3306.
+5. Select PHP 8.4.27 if available.
+6. Set the Apache document root to the cloned project directory.
+7. Start the Apache and MySQL servers.
+8. Open `http://localhost/` in a web browser.
+
+Database installation and configuration instructions will be added once the database implementation is complete.
 
 ## Usage
 
-Usage instructions will be added once the application is functional.
+The application is currently in early development. The initial application page is accessible through the local development environment.
+
+Additional usage instructions will be added as application features are implemented.
+
+## Development Workflow
+
+This project follows the GitHub Flow branching strategy.
+
+- Create separate branches from `main` for features, fixes, and other changes.
+- Organize changes into small, focused commits using Conventional Commits.
+- Test changes locally before merging.
+- Submit completed branches through pull requests.
+- Merge completed changes into `main` and delete merged branches.
+- Maintain project documentation alongside application development.
 
 ## Contributing
 
