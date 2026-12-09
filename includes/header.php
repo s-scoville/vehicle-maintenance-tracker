@@ -10,7 +10,7 @@ $pageTitle = $pageTitle ?? 'Vehicle Maintenance Tracker';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <title><?= escape($pageTitle) ?></title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
         rel="stylesheet"
