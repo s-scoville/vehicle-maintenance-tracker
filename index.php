@@ -16,6 +16,18 @@ require __DIR__ . '/includes/header.php';
 
     <p>Welcome, <?= escape($_SESSION['username']) ?>!</p>
 
+    <form method="POST" action="/logout.php">
+
+        <input type="hidden"
+            name="csrf_token"
+            value="<?= escape(getCsrfToken()) ?>">
+
+        <button type="submit" class="btn btn-outline-danger">
+            Logout
+        </button>
+
+    </form>
+
 <?php else: ?>
 
     <p>Please log in or create an account to get started.</p>
