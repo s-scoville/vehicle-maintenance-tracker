@@ -121,8 +121,8 @@ require __DIR__ . '/includes/header.php';
                         Your account has been created successfully.
                     </div>
 
-                    <a href="/" class="btn btn-primary">
-                        Return to Home
+                    <a href="/login.php" class="btn btn-primary">
+                        Proceed to Login
                     </a>
 
                 <?php else: ?>
@@ -209,6 +209,11 @@ require __DIR__ . '/includes/header.php';
                         </button>
 
                     </form>
+
+                    <p class="text-center mt-3 mb-0">
+                        Already have an account?
+                        <a href="/login.php">Login</a>
+                    </p>
 
                 <?php endif; ?>
 

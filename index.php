@@ -12,6 +12,22 @@ require __DIR__ . '/includes/header.php';
 
 <h1>Vehicle Maintenance Tracker</h1>
 
-<p>Application setup successful.</p>
+<?php if (isset($_SESSION['user_id'])): ?>
+
+    <p>Welcome, <?= escape($_SESSION['username']) ?>!</p>
+
+<?php else: ?>
+
+    <p>Please log in or create an account to get started.</p>
+
+    <a href="/login.php" class="btn btn-primary">
+        Login
+    </a>
+
+    <a href="/register.php" class="btn btn-outline-secondary">
+        Register
+    </a>
+
+<?php endif; ?>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
