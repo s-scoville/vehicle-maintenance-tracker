@@ -45,14 +45,19 @@ The application is being developed as the final portfolio project for CSC322 –
 - Centralized authentication and page access restrictions
 - Responsive navigation based on authentication status
 - Session ID regeneration following login and password changes
+- Complete vehicle CRUD functionality
+- User-specific vehicle listings and ownership-restricted database operations
+- Vehicle make, model, year, and mileage tracking
+- Reusable vehicle forms and server-side validation
+- Vehicle deletion confirmation with cascading maintenance record deletion
+- CSRF-protected vehicle creation, editing, and deletion
+- Responsive vehicle tables with formatted mileage values
 
 ## Planned Features
 
-- Add, view, update, and delete vehicles
-- Record and manage vehicle maintenance history
 - Categorize maintenance and repair records
 - Track vehicle mileage
-- User-specific data access and ownership validation
+- User-specific maintenance record access and ownership validation
 - Responsive interface for desktop and mobile devices
 
 ### Potential Enhancements
@@ -113,7 +118,14 @@ vehicle-maintenance-tracker/
 │   ├── footer.php
 │   ├── header.php
 │   ├── security.php
-│   └── session.php
+│   ├── session.php
+│   ├── vehicle-form.php
+│   └── vehicles.php
+├── vehicles/
+│   ├── create.php
+│   ├── delete.php
+│   ├── edit.php
+│   └── index.php
 ├── .gitignore
 ├── .htaccess
 ├── change-password.php
@@ -127,7 +139,8 @@ vehicle-maintenance-tracker/
 - `assets/` – Client-side resources, including custom stylesheets.
 - `config/` – Database configuration templates and environment-specific configuration.
 - `database/` – SQL schema and database installation resources.
-- `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, and security helpers.
+- `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, security helpers, vehicle validation, and reusable form components.
+- `vehicles/` – Vehicle listing, creation, editing, and deletion pages with authenticated user-ownership restrictions.
 - `.gitignore` – Excludes local configuration files and unnecessary files from version control.
 - `.htaccess` – Configures Apache access restrictions and disables directory listings.
 - `index.php` – Main application entry point and authentication-aware homepage.
@@ -230,12 +243,45 @@ After completing the installation and database configuration, open the applicati
 4. Enter your current password and confirm your new password.
 5. Select **Change Password** to save your changes.
 
+### Managing Vehicles
+
+#### Adding a Vehicle
+
+1. Log in to your account.
+2. Select **Vehicles** from the navigation bar.
+3. Select **Add Vehicle**.
+4. Enter the vehicle's make, model, year, and current mileage.
+5. Select **Add Vehicle** to save the vehicle.
+
+#### Viewing Vehicles
+
+1. Select **Vehicles** from the navigation bar.
+2. Review the vehicles associated with your account.
+
+Vehicle information is restricted to the authenticated account that owns it.
+
+#### Editing a Vehicle
+
+1. Navigate to the vehicle listing.
+2. Select **Edit** beside the desired vehicle.
+3. Update the vehicle information.
+4. Select **Save Changes**.
+
+#### Deleting a Vehicle
+
+1. Navigate to the vehicle listing.
+2. Select **Delete** beside the desired vehicle.
+3. Review the vehicle information and deletion warning.
+4. Select **Delete Vehicle** to confirm.
+
+**Warning:** Deleting a vehicle permanently removes the vehicle and all associated maintenance records.
+
 ### Logging Out
 
 1. Select your username from the navigation bar.
 2. Select **Logout** to terminate your authenticated session.
 
-Vehicle and maintenance management functionality will be documented as those features are implemented.
+Maintenance management functionality will be documented as it is implemented.
 
 ## Development Workflow
 
