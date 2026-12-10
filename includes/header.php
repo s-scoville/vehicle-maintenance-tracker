@@ -52,6 +52,12 @@ $pageTitle = $pageTitle ?? 'Vehicle Maintenance Tracker';
                         </a>
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link" href="/vehicles/">
+                            Vehicles
+                        </a>
+                    </li>
+
                 </ul>
 
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
