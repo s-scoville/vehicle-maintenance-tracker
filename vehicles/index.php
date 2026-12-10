@@ -101,11 +101,18 @@ require __DIR__ . '/../includes/header.php';
                             <td>
                                 <?= number_format((int) $vehicle['mileage']) ?> mi
                             </td>
-                            <td class="text-end">
+                            <td class="text-end text-nowrap">
+
                                 <a href="/vehicles/edit.php?id=<?= (int) $vehicle['vehicle_id'] ?>"
                                 class="btn btn-sm btn-outline-primary">
                                     Edit
                                 </a>
+
+                                <a href="/vehicles/delete.php?id=<?= (int) $vehicle['vehicle_id'] ?>"
+                                class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
                             </td>
                         </tr>
 
