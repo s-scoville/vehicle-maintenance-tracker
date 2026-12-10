@@ -12,6 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 requireCsrfToken();
+requireLogin();
 
 // Clear all session data.
 $_SESSION = [];

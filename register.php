@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/bootstrap.php';
 
-if (isset($_SESSION['user_id'])) {
-    header('Location: /');
-    exit;
-}
+requireGuest();
 
 $pageTitle = 'Register | Vehicle Maintenance Tracker';
 

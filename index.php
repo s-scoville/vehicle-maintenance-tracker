@@ -12,25 +12,9 @@ require __DIR__ . '/includes/header.php';
 
 <h1>Vehicle Maintenance Tracker</h1>
 
-<?php if (isset($_SESSION['user_id'])): ?>
+<?php if (isLoggedIn()): ?>
 
     <p>Welcome, <?= escape($_SESSION['username']) ?>!</p>
-
-    <a href="/change-password.php" class="btn btn-outline-secondary mb-3">
-        Change Password
-    </a>
-
-    <form method="POST" action="/logout.php">
-
-        <input type="hidden"
-            name="csrf_token"
-            value="<?= escape(getCsrfToken()) ?>">
-
-        <button type="submit" class="btn btn-outline-danger">
-            Logout
-        </button>
-
-    </form>
 
 <?php else: ?>
 

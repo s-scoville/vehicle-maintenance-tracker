@@ -5,10 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/bootstrap.php';
 
 // Require authentication.
-if (!isset($_SESSION['user_id'])) {
-    header('Location: /login.php');
-    exit;
-}
+requireLogin();
 
 $pageTitle = 'Change Password | Vehicle Maintenance Tracker';
 
@@ -63,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
 
             $statement->execute([
-                'user_id' => $_SESSION['user_id']
+                'user_id' => getCurrentUserId()
             ]);
 
             $user = $statement->fetch();
@@ -88,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $statement->execute([
                     'password_hash' => $passwordHash,
-                    'user_id' => $_SESSION['user_id']
+                    'user_id' => getCurrentUserId()
                 ]);
 
                 session_regenerate_id(true);
