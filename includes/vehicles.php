@@ -54,3 +54,27 @@ function validateVehicle(array $vehicle): array
 
     return $errors;
 }
+
+/**
+ * Retrieves a vehicle belonging to the authenticated user.
+ */
+function getOwnedVehicle(int $vehicleId): ?array
+{
+    $connection = getDatabaseConnection();
+
+    $statement = $connection->prepare(
+        'SELECT vehicle_id, make, model, year, mileage
+         FROM vehicles
+         WHERE vehicle_id = :vehicle_id
+           AND user_id = :user_id'
+    );
+
+    $statement->execute([
+        'vehicle_id' => $vehicleId,
+        'user_id' => getCurrentUserId()
+    ]);
+
+    $vehicle = $statement->fetch();
+
+    return $vehicle === false ? null : $vehicle;
+}

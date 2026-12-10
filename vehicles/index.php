@@ -87,6 +87,7 @@ require __DIR__ . '/../includes/header.php';
                         <th scope="col">Make</th>
                         <th scope="col">Model</th>
                         <th scope="col">Mileage</th>
+                        <th scope="col" class="text-end">Actions</th>
                     </tr>
                 </thead>
 
@@ -99,6 +100,12 @@ require __DIR__ . '/../includes/header.php';
                             <td><?= escape($vehicle['model']) ?></td>
                             <td>
                                 <?= number_format((int) $vehicle['mileage']) ?> mi
+                            </td>
+                            <td class="text-end">
+                                <a href="/vehicles/edit.php?id=<?= (int) $vehicle['vehicle_id'] ?>"
+                                class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
                             </td>
                         </tr>
 
