@@ -14,11 +14,17 @@ $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireCsrfToken();
 
-    $identifier = trim((string) ($_POST['identifier'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
+    $identifier = trim(getPostString('identifier'));
+    $password = getPostString('password');
 
     if ($identifier === '' || $password === '') {
         $errors[] = 'Please enter your username or email and password.';
+    }
+
+    if (strlen($identifier) > 100
+        || strlen($password) > 72
+        || str_contains($password, "\0")) {
+        $errors[] = 'Invalid username, email, or password.';
     }
 
     if (empty($errors)) {

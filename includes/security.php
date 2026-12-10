@@ -46,3 +46,13 @@ function requireCsrfToken(): void
         exit('Invalid or missing security token.');
     }
 }
+
+/**
+ * Retrieves a string value from a submitted form.
+ */
+function getPostString(string $key): string
+{
+    $value = $_POST[$key] ?? '';
+
+    return is_string($value) ? $value : '';
+}

@@ -16,10 +16,10 @@ $success = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireCsrfToken();
 
-    $username = trim((string) ($_POST['username'] ?? ''));
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
-    $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+    $username = trim(getPostString('username'));
+    $email = trim(getPostString('email'));
+    $password = getPostString('password');
+    $confirmPassword = getPostString('confirm_password');
 
     // Validate username.
     if (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
@@ -36,6 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Password is too short. Use at least 8 characters.';
     } elseif (strlen($password) > 72) {
         $errors[] = 'Password is too long.';
+    }
+
+    if (str_contains($password, "\0")) {
+        $errors[] = 'Password contains an invalid character.';
     }
 
     if ($password !== $confirmPassword) {
