@@ -35,11 +35,19 @@ The application is being developed as the final portfolio project for CSC322 –
 - Relational MySQL database schema with foreign key constraints
 - Separate database configuration and credential protection
 - Reusable PDO database connection with native prepared statement support
+- User registration with server-side input validation
+- User authentication using a username or email address
+- Secure password hashing and verification
+- Session-based authentication and logout
+- Authenticated password management
+- CSRF protection for form submissions
+- Reusable HTML escaping and input-validation helpers
+- Centralized authentication and page access restrictions
+- Responsive navigation based on authentication status
+- Session ID regeneration following login and password changes
 
 ## Planned Features
 
-- User registration and authentication
-- Password management
 - Add, view, update, and delete vehicles
 - Record and manage vehicle maintenance history
 - Categorize maintenance and repair records
@@ -99,22 +107,34 @@ vehicle-maintenance-tracker/
 ├── database/
 │   └── schema.sql
 ├── includes/
+│   ├── auth.php
+│   ├── bootstrap.php
 │   ├── database.php
+│   ├── footer.php
 │   ├── header.php
-│   └── footer.php
+│   ├── security.php
+│   └── session.php
 ├── .gitignore
 ├── .htaccess
+├── change-password.php
 ├── index.php
+├── login.php
+├── logout.php
+├── register.php
 └── README.md
 ```
 
 - `assets/` – Client-side resources, including custom stylesheets.
 - `config/` – Database configuration templates and environment-specific configuration.
 - `database/` – SQL schema and database installation resources.
-- `includes/` – Shared PHP layouts, database connectivity, and reusable application components.
+- `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, and security helpers.
 - `.gitignore` – Excludes local configuration files and unnecessary files from version control.
 - `.htaccess` – Configures Apache access restrictions and disables directory listings.
-- `index.php` – Main application entry point.
+- `index.php` – Main application entry point and authentication-aware homepage.
+- `register.php` – User registration and account creation.
+- `login.php` – User authentication using a username or email address.
+- `logout.php` – Secure session termination through a CSRF-protected POST request.
+- `change-password.php` – Authenticated password management.
 
 The `config/database.local.php` file is created during installation and is excluded from version control to protect database credentials.
 
@@ -187,9 +207,35 @@ The application establishes database connections through the `getDatabaseConnect
 
 ## Usage
 
-The application is currently in early development. The initial application page is accessible through the local development environment.
+After completing the installation and database configuration, open the application in a web browser.
 
-Additional usage instructions will be added as application features are implemented.
+### Creating an Account
+
+1. Select **Register** from the navigation bar.
+2. Enter a username, email address, and password.
+3. Confirm the password and select **Create Account**.
+4. Proceed to the login page.
+
+### Logging In
+
+1. Select **Login** from the navigation bar.
+2. Enter your username or email address and password.
+3. Select **Login** to access the authenticated homepage.
+
+### Changing Your Password
+
+1. Log in to your account.
+2. Select your username from the navigation bar.
+3. Select **Change Password**.
+4. Enter your current password and confirm your new password.
+5. Select **Change Password** to save your changes.
+
+### Logging Out
+
+1. Select your username from the navigation bar.
+2. Select **Logout** to terminate your authenticated session.
+
+Vehicle and maintenance management functionality will be documented as those features are implemented.
 
 ## Development Workflow
 
