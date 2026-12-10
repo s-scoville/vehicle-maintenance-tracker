@@ -16,6 +16,10 @@ require __DIR__ . '/includes/header.php';
 
     <p>Welcome, <?= escape($_SESSION['username']) ?>!</p>
 
+    <a href="/change-password.php" class="btn btn-outline-secondary mb-3">
+        Change Password
+    </a>
+
     <form method="POST" action="/logout.php">
 
         <input type="hidden"
