@@ -52,13 +52,21 @@ The application is being developed as the final portfolio project for CSC322 –
 - Vehicle deletion confirmation with cascading maintenance record deletion
 - CSRF-protected vehicle creation, editing, and deletion
 - Responsive vehicle tables with formatted mileage values
+- Complete maintenance record CRUD functionality.
+- User-specific maintenance history with vehicle-based ownership restrictions.
+- Predefined maintenance and repair categories.
+- Maintenance tracking by vehicle, service date, mileage, cost, and optional notes.
+- Reusable maintenance forms and server-side validation.
+- Ownership-restricted vehicle selection and maintenance record reassignment.
+- Chronological maintenance history with formatted dates, mileage, and costs.
+- Maintenance record deletion with confirmation.
+- CSRF protection for maintenance creation, editing, and deletion.
+- Cascading maintenance record deletion when an associated vehicle is deleted.
 
 ## Planned Features
 
-- Categorize maintenance and repair records
-- Track vehicle mileage
-- User-specific maintenance record access and ownership validation
 - Responsive interface for desktop and mobile devices
+- Dashboard displaying vehicle and maintenance record summaries.
 
 ### Potential Enhancements
 
@@ -119,9 +127,16 @@ vehicle-maintenance-tracker/
 │   ├── header.php
 │   ├── security.php
 │   ├── session.php
+│   ├── maintenance-form.php
+│   ├── maintenance.php
 │   ├── vehicle-form.php
 │   └── vehicles.php
 ├── vehicles/
+│   ├── create.php
+│   ├── delete.php
+│   ├── edit.php
+│   └── index.php
+├── maintenance/
 │   ├── create.php
 │   ├── delete.php
 │   ├── edit.php
@@ -141,6 +156,7 @@ vehicle-maintenance-tracker/
 - `database/` – SQL schema and database installation resources.
 - `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, security helpers, vehicle validation, and reusable form components.
 - `vehicles/` – Vehicle listing, creation, editing, and deletion pages with authenticated user-ownership restrictions.
+- `maintenance/` - Contains pages for creating, viewing, editing, and deleting maintenance records associated with user-owned vehicles.
 - `.gitignore` – Excludes local configuration files and unnecessary files from version control.
 - `.htaccess` – Configures Apache access restrictions and disables directory listings.
 - `index.php` – Main application entry point and authentication-aware homepage.
@@ -276,12 +292,53 @@ Vehicle information is restricted to the authenticated account that owns it.
 
 **Warning:** Deleting a vehicle permanently removes the vehicle and all associated maintenance records.
 
+### Managing Maintenance Records
+
+Users can track maintenance and repair activities for vehicles associated with their accounts.
+
+#### Adding a Maintenance Record
+
+1. Log in to your account.
+2. Select **Maintenance** from the navigation menu.
+3. Select **Add Maintenance Record**.
+4. Select a vehicle and maintenance category.
+5. Enter the service date, mileage, cost, and any optional notes.
+6. Select **Add Maintenance Record** to save the record.
+
+At least one vehicle must be associated with the user's account before maintenance records can be created.
+
+#### Viewing Maintenance History
+
+The Maintenance page displays maintenance records associated with the authenticated user's vehicles, ordered by service date from newest to oldest.
+
+Each record includes the associated vehicle, maintenance category, service date, service mileage, cost, and optional notes.
+
+#### Editing a Maintenance Record
+
+1. Navigate to the Maintenance page.
+2. Select **Edit** beside the desired maintenance record.
+3. Update the necessary information.
+4. Select **Save Changes**.
+
+Maintenance records can be reassigned to another vehicle belonging to the same user.
+
+#### Deleting a Maintenance Record
+
+1. Navigate to the Maintenance page.
+2. Select **Delete** beside the desired maintenance record.
+3. Review the maintenance record information.
+4. Confirm the deletion.
+
+Deleting a maintenance record permanently removes that record without deleting its associated vehicle.
+
+> **Note:** Deleting a vehicle permanently deletes all maintenance records associated with that vehicle.
+
+Maintenance service mileage is recorded independently of the vehicle's current mileage. Adding or editing a maintenance record does not automatically update the vehicle's current mileage.
+
 ### Logging Out
 
 1. Select your username from the navigation bar.
 2. Select **Logout** to terminate your authenticated session.
-
-Maintenance management functionality will be documented as it is implemented.
 
 ## Development Workflow
 
