@@ -102,6 +102,7 @@ require __DIR__ . '/../includes/header.php';
                         <th scope="col">Mileage</th>
                         <th scope="col">Cost</th>
                         <th scope="col">Notes</th>
+                        <th scope="col" class="text-end">Actions</th>
                     </tr>
                 </thead>
 
@@ -134,6 +135,16 @@ require __DIR__ . '/../includes/header.php';
                             <td class="text-break">
                                 <?= escape($record['notes'] ?? '') ?>
                             </td>
+
+                            <td class="text-end text-nowrap">
+
+                                <a href="/maintenance/edit.php?id=<?= (int) $record['maintenance_id'] ?>"
+                                class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                            </td>
+                            
                         </tr>
 
                     <?php endforeach; ?>

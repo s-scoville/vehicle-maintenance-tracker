@@ -132,3 +132,39 @@ function validateMaintenance(array $record): array
     
     return $errors;
 }
+
+/**
+ * Retrieves a maintenance record belonging to the authenticated user.
+ */
+function getOwnedMaintenanceRecord(int $maintenanceId): ?array
+{
+    $connection = getDatabaseConnection();
+
+    $statement = $connection->prepare(
+        'SELECT
+            mr.maintenance_id,
+            mr.vehicle_id,
+            mr.category,
+            mr.service_date,
+            mr.mileage,
+            mr.cost,
+            mr.notes,
+            v.make,
+            v.model,
+            v.year
+         FROM maintenance_records AS mr
+         INNER JOIN vehicles AS v
+            ON mr.vehicle_id = v.vehicle_id
+         WHERE mr.maintenance_id = :maintenance_id
+           AND v.user_id = :user_id'
+    );
+
+    $statement->execute([
+        'maintenance_id' => $maintenanceId,
+        'user_id' => getCurrentUserId()
+    ]);
+
+    $record = $statement->fetch();
+
+    return $record === false ? null : $record;
+}
