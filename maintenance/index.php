@@ -143,8 +143,13 @@ require __DIR__ . '/../includes/header.php';
                                     Edit
                                 </a>
 
+                                <a href="/maintenance/delete.php?id=<?= (int) $record['maintenance_id'] ?>"
+                                class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
                             </td>
-                            
+
                         </tr>
 
                     <?php endforeach; ?>
