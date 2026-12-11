@@ -7,5 +7,5 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/vehicles.php';
-
+require_once __DIR__ . '/maintenance.php';
 startSession();

@@ -48,8 +48,14 @@ require __DIR__ . '/../includes/header.php';
 
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+
     <h1 class="h2 mb-0">Maintenance History</h1>
+
+    <a href="/maintenance/create.php" class="btn btn-primary">
+        Add Maintenance Record
+    </a>
+
 </div>
 
 <?php if (!empty($errors)): ?>
@@ -69,10 +75,14 @@ require __DIR__ . '/../includes/header.php';
 
             <h2 class="h4">No Maintenance Records Found</h2>
 
-            <p class="text-body-secondary mb-0">
+            <p class="text-body-secondary mb-3">
                 Add your first maintenance record to begin tracking
                 your vehicle's service history.
             </p>
+
+            <a href="/maintenance/create.php" class="btn btn-primary">
+                Add Your First Maintenance Record
+            </a>
 
         </div>
     </div>
