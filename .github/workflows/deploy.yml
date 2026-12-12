@@ -1,0 +1,75 @@
+name: Deploy to InfinityFree
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare deployment files
+        run: |
+          mkdir -p deployment/config
+
+          cp -r assets includes maintenance vehicles deployment/
+          cp .htaccess *.php deployment/
+
+      - name: Generate production database configuration
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          php <<'PHP'
+          <?php
+
+          $config = [
+              'host' => getenv('DB_HOST'),
+              'port' => 3306,
+              'database' => getenv('DB_NAME'),
+              'username' => getenv('DB_USERNAME'),
+              'password' => getenv('DB_PASSWORD'),
+              'charset' => 'utf8mb4'
+          ];
+
+          foreach ($config as $key => $value) {
+              if ($value === false || $value === '') {
+                  throw new RuntimeException("Missing configuration: $key");
+              }
+          }
+
+          file_put_contents(
+              'deployment/config/database.local.php',
+              "<?php\n\ndeclare(strict_types=1);\n\nreturn "
+              . var_export($config, true)
+              . ";\n"
+          );
+          PHP
+
+      - name: Upload application to InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./deployment/
+          server-dir: /htdocs/
+          dangerous-clean-slate: false
