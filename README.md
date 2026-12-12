@@ -27,14 +27,22 @@ The application is being developed as the final portfolio project for CSC322 –
 
 ## Implemented Features
 
+### Application Foundation
+
 - Reusable PHP header and footer
 - Bootstrap integration with Subresource Integrity (SRI)
 - Custom dark theme with responsive page layout
 - Apache configuration restricting public access to internal project files
 - Disabled directory listings
+
+### Database and Data Access
+
 - Relational MySQL database schema with foreign key constraints
 - Separate database configuration and credential protection
 - Reusable PDO database connection with native prepared statement support
+
+### User Authentication and Security
+
 - User registration with server-side input validation
 - User authentication using a username or email address
 - Secure password hashing and verification
@@ -45,6 +53,9 @@ The application is being developed as the final portfolio project for CSC322 –
 - Centralized authentication and page access restrictions
 - Responsive navigation based on authentication status
 - Session ID regeneration following login and password changes
+
+### Vehicle Management
+
 - Complete vehicle CRUD functionality
 - User-specific vehicle listings and ownership-restricted database operations
 - Vehicle make, model, year, and mileage tracking
@@ -52,21 +63,34 @@ The application is being developed as the final portfolio project for CSC322 –
 - Vehicle deletion confirmation with cascading maintenance record deletion
 - CSRF-protected vehicle creation, editing, and deletion
 - Responsive vehicle tables with formatted mileage values
-- Complete maintenance record CRUD functionality.
-- User-specific maintenance history with vehicle-based ownership restrictions.
-- Predefined maintenance and repair categories.
-- Maintenance tracking by vehicle, service date, mileage, cost, and optional notes.
-- Reusable maintenance forms and server-side validation.
-- Ownership-restricted vehicle selection and maintenance record reassignment.
-- Chronological maintenance history with formatted dates, mileage, and costs.
-- Maintenance record deletion with confirmation.
-- CSRF protection for maintenance creation, editing, and deletion.
-- Cascading maintenance record deletion when an associated vehicle is deleted.
+
+### Maintenance Management
+
+- Complete maintenance record CRUD functionality
+- User-specific maintenance history with vehicle-based ownership restrictions
+- Predefined maintenance and repair categories
+- Maintenance tracking by vehicle, service date, mileage, cost, and optional notes
+- Reusable maintenance forms and server-side validation
+- Ownership-restricted vehicle selection and maintenance record reassignment
+- Chronological maintenance history with formatted dates, mileage, and costs
+- Maintenance record deletion with confirmation
+- CSRF protection for maintenance creation, editing, and deletion
+- Cascading maintenance record deletion when an associated vehicle is deleted
+
+### Dashboard
+
+- Personalized welcome message for authenticated users
+- Summary cards displaying total vehicles and maintenance records
+- Vehicle overview displaying year, make, model, and current mileage
+- Convenient access to vehicle creation, editing, and deletion
+- Direct navigation to vehicle management and maintenance history
+- Ownership-restricted database queries that display only the authenticated user's data
+- Responsive summary cards and vehicle table
+- Empty-state messaging for users without registered vehicles
 
 ## Planned Features
 
 - Responsive interface for desktop and mobile devices
-- Dashboard displaying vehicle and maintenance record summaries.
 
 ### Potential Enhancements
 
@@ -122,6 +146,7 @@ vehicle-maintenance-tracker/
 ├── includes/
 │   ├── auth.php
 │   ├── bootstrap.php
+│   ├── dashboard.php
 │   ├── database.php
 │   ├── footer.php
 │   ├── header.php
@@ -334,6 +359,16 @@ Deleting a maintenance record permanently removes that record without deleting i
 > **Note:** Deleting a vehicle permanently deletes all maintenance records associated with that vehicle.
 
 Maintenance service mileage is recorded independently of the vehicle's current mileage. Adding or editing a maintenance record does not automatically update the vehicle's current mileage.
+
+### Using the Dashboard
+
+1. Log in to your account to access the dashboard.
+2. View the total number of vehicles and maintenance records associated with your account.
+3. Select **Manage Vehicles** or **View Maintenance History** to access the corresponding management page.
+4. Review your registered vehicles and their current mileage in the **My Vehicles** section.
+5. Select **Add Vehicle**, **Edit**, or **Delete** to manage your vehicles directly from the dashboard.
+
+Dashboard statistics and vehicle information are retrieved from the database whenever the dashboard is loaded, ensuring that changes are reflected when returning to the page.
 
 ### Logging Out
 
