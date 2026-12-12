@@ -6,20 +6,26 @@ A web-based application for managing vehicles and tracking maintenance and repai
 
 Vehicle Maintenance Tracker allows users to organize their vehicle information, record completed maintenance, and review service history in one place.
 
-The application is being developed as the final portfolio project for CSC322 – Web Programming at Sullivan University.
+The application was developed as the final portfolio project for CSC322 – Web Programming at Sullivan University.
 
 **Author:** Steven Scoville
 
-**Status:** In Development
+**Status:** Application development complete; deployed to production
+
+**Live Application:** [Vehicle Maintenance Tracker](https://maintenance.stevenscoville.dev/)
+
+**Alternative Application URL:** [InfinityFree Hosted Application](https://scoville-maintenance.page.gd/)
 
 ## Table of Contents
 
 - [Overview](#overview)
 - [Implemented Features](#implemented-features)
-- [Planned Features](#planned-features)
+- [Potential Enhancements](#potential-enhancements)
 - [Technologies](#technologies)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
+- [Production Deployment](#production-deployment)
+- [Testing and Verification](#testing-and-verification)
 - [Usage](#usage)
 - [Development Workflow](#development-workflow)
 - [Contributing](#contributing)
@@ -99,13 +105,27 @@ The application is being developed as the final portfolio project for CSC322 –
 - Consistent dark theme across mobile, tablet, and desktop layouts
 - Responsive interface testing at multiple representative screen widths
 
-### Potential Enhancements
+### Production Deployment
+
+- Production PHP and MySQL hosting through InfinityFree
+- Custom domain configuration using Porkbun DNS
+- Let's Encrypt SSL certificate provisioning
+- Automated deployment through GitHub Actions
+- Automatic deployment following changes to the main branch
+- Support for manually triggered deployments
+- Secure FTPS file transfers
+- Incremental deployment of modified application files
+- Production database configuration generated using GitHub Actions secrets
+- Separate development and production database credentials
+- Restricted deployment package containing only required application files
+- Concurrency controls to prevent simultaneous deployments
+
+## Potential Enhancements
 
 - Upcoming maintenance tracking based on mileage or date
 - Maintenance due indicators
 - Service history filtering
 - Maintenance expense summaries
-- Automated deployment using GitHub Actions
 
 ## Technologies
 
@@ -135,14 +155,21 @@ The application is being developed as the final portfolio project for CSC322 –
 - MAMP
 - phpMyAdmin
 
-### Planned Hosting
+### Hosting and Deployment
 
-- InfinityFree
+- **Production Hosting:** InfinityFree
+- **Domain and DNS Management:** Porkbun
+- **SSL Certificate Provider:** Let's Encrypt
+- **CI/CD:** GitHub Actions
+- **Deployment Protocol:** FTPS
 
 ## Project Structure
 
 ```text
 vehicle-maintenance-tracker/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── assets/
 │   └── css/
 │       └── styles.css
@@ -184,10 +211,11 @@ vehicle-maintenance-tracker/
 └── README.md
 ```
 
+- `.github/workflows/` - Contains the GitHub Actions workflow responsible for automated production deployment.
 - `assets/` – Client-side resources, including custom stylesheets.
 - `config/` – Database configuration templates and environment-specific configuration.
 - `database/` – SQL schema and database installation resources.
-- `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, security helpers, vehicle validation, and reusable form components.
+- `includes/` – Shared layouts, application initialization, database connectivity, session management, authentication, security helpers, dashboard queries, vehicle and maintenance validation, and reusable form and listing components.
 - `vehicles/` – Vehicle listing, creation, editing, and deletion pages with authenticated user-ownership restrictions.
 - `maintenance/` - Contains pages for creating, viewing, editing, and deleting maintenance records associated with user-owned vehicles.
 - `.gitignore` – Excludes local configuration files and unnecessary files from version control.
@@ -213,7 +241,7 @@ MAMP is recommended for local development because it provides Apache, PHP, MySQL
 
 ### Local Development Environment
 
-The application is currently being developed using the following configuration:
+The application was developed and tested using the following local environment:
 
 | Component | Configuration |
 | --- | --- |
@@ -267,6 +295,152 @@ The application establishes database connections through the `getDatabaseConnect
 
 **Security:** Never commit `config/database.local.php` or production database credentials to version control. The local configuration file is excluded through `.gitignore`.
 
+## Production Deployment
+
+The Vehicle Maintenance Tracker is hosted on InfinityFree using a production PHP and MySQL environment. The application uses a custom subdomain managed through Porkbun DNS.
+
+### Production Environment
+
+| Component | Technology |
+|-----------|------------|
+| Hosting Provider | InfinityFree |
+| Database | MySQL |
+| DNS Provider | Porkbun |
+| SSL Certificate | Let's Encrypt |
+| Deployment Automation | GitHub Actions |
+| File Transfer Protocol | FTPS |
+| Production Domain | maintenance.stevenscoville.dev |
+
+### Initial Hosting Configuration
+
+The production hosting environment was established through the following steps:
+
+1. Create an InfinityFree hosting account.
+2. Configure the custom domain and verify domain ownership using a CNAME record.
+3. Configure DNS routing through Porkbun.
+4. Request and install a Let's Encrypt SSL certificate.
+5. Create the production MySQL database.
+6. Import the relational database schema from `database/schema.sql`.
+7. Configure GitHub Actions repository secrets.
+8. Deploy the application using the automated deployment workflow.
+
+The production database was initialized without transferring local development test data.
+
+### Automated Deployment
+
+The deployment workflow is defined in `.github/workflows/deploy.yml`.
+
+Deployments are automatically triggered when changes are pushed or merged into the `main` branch. Deployments can also be triggered manually through the Actions tab in GitHub.
+
+The workflow performs the following operations:
+
+1. Checks out the repository.
+2. Creates a temporary deployment directory.
+3. Copies the required application files into the deployment directory.
+4. Generates the production database configuration using GitHub Actions secrets.
+5. Transfers application files to InfinityFree using encrypted FTPS.
+6. Updates the deployment synchronization state to support incremental file transfers.
+
+Repository metadata, development credentials, documentation, and database schema files are excluded from the production deployment package.
+
+### Repository Secrets
+
+The deployment workflow requires the following GitHub Actions repository secrets:
+
+| Secret | Purpose |
+|--------|---------|
+| `DB_HOST` | Production database hostname |
+| `DB_NAME` | Production database name |
+| `DB_USERNAME` | Production database username |
+| `DB_PASSWORD` | Production database password |
+| `FTP_HOST` | Production FTP hostname |
+| `FTP_USERNAME` | Production FTP username |
+| `FTP_PASSWORD` | Production FTP password |
+
+These values are configured under Settings > Secrets and variables > Actions in the GitHub repository.
+
+Production credentials must never be committed to source control or included in project documentation.
+
+### Environment Separation
+
+The local development environment and production environment use separate database configurations.
+
+The local `config/database.local.php` file is excluded from source control. During deployment, GitHub Actions generates a separate production version of this file using repository secrets.
+
+This approach allows the same application source code to operate in both environments without modifying database connection logic or exposing production credentials in the repository.
+
+### Manual Deployment
+
+To manually trigger an automated deployment:
+
+1. Open the GitHub repository.
+2. Navigate to the Actions tab.
+3. Select the Deploy to InfinityFree workflow.
+4. Select Run workflow.
+5. Select the `main` branch.
+6. Run the workflow and verify its completion.
+
+### Deployment Maintenance
+
+Database schema changes must be applied separately to the production database when required. The deployment workflow transfers application files but does not automatically execute database migrations.
+
+SSL certificate expiration should be monitored to ensure continued HTTPS availability.
+
+The deployment workflow and its dependencies should also be periodically reviewed for compatibility and security updates.
+
+## Testing and Verification
+
+The application was tested throughout development using manual functional, integration, security, and responsive interface testing.
+
+### Local Development Testing
+
+Local testing was performed using MAMP and included:
+
+- User registration, authentication, logout, and password management
+- Server-side input validation
+- CSRF protection
+- HTML output escaping
+- SQL injection resistance
+- Session ID regeneration
+- Vehicle CRUD functionality
+- Maintenance record CRUD functionality
+- User-specific data isolation
+- Unauthorized resource access prevention
+- Cascading maintenance record deletion
+- Dashboard accuracy and data consistency
+- Responsive interface behavior
+
+Dashboard development included 27 manual tests. Responsive interface refinement included 48 manual tests covering mobile, tablet, laptop, and desktop layouts.
+
+### Production Deployment Verification
+
+The initial automated GitHub Actions deployment completed successfully in 27 seconds.
+
+The deployment workflow successfully generated the production database configuration, established an encrypted FTPS connection, and transferred the required application files to InfinityFree.
+
+### Production Testing
+
+Production testing was performed using the InfinityFree subdomain while the custom domain SSL certificate was awaiting activation.
+
+| Test Category | Checks Completed |
+|---------------|-----------------:|
+| HTTPS and access restrictions | 10 |
+| Authentication and account management | 13 |
+| Vehicle management | 5 |
+| Maintenance management | 9 |
+| Account isolation | 6 |
+| Deletion and persistence | 6 |
+| Responsive interface | 4 |
+| **Total** | **53** |
+
+All production functional and integration tests completed successfully.
+
+Direct requests to protected or excluded application resources returned HTTP 404 responses or closed connections without returning file contents. No sensitive file contents were exposed during these checks.
+
+Production testing confirmed that the application operated successfully using the InfinityFree PHP and MySQL environment without requiring application code or database schema modifications.
+
+Testing consisted of targeted manual verification and does not represent an exhaustive security audit.
+
 ## Usage
 
 After completing the installation and database configuration, open the application in a web browser.
@@ -289,7 +463,7 @@ After completing the installation and database configuration, open the applicati
 1. Log in to your account.
 2. Select your username from the navigation bar.
 3. Select **Change Password**.
-4. Enter your current password and confirm your new password.
+4. Enter your current password, new password, and new password confirmation.
 5. Select **Change Password** to save your changes.
 
 ### Managing Vehicles
@@ -393,10 +567,11 @@ This project follows the GitHub Flow branching strategy.
 - Submit completed branches through pull requests.
 - Merge completed changes into `main` and delete merged branches.
 - Maintain project documentation alongside application development.
+- Automatically deploy changes merged into `main` through GitHub Actions and verify successful production deployment.
 
 ## Contributing
 
-This project is being developed individually as part of a college course. External contributions are not currently being accepted.
+This project was developed individually as part of a college course. External contributions are not currently being accepted.
 
 ## License
 
