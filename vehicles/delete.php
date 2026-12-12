@@ -117,7 +117,7 @@ require __DIR__ . '/../includes/header.php';
                            name="csrf_token"
                            value="<?= escape(getCsrfToken()) ?>">
 
-                    <div class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-2">
 
                         <button type="submit" class="btn btn-danger">
                             Delete Vehicle

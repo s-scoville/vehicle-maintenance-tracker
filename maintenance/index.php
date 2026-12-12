@@ -89,7 +89,7 @@ require __DIR__ . '/../includes/header.php';
 
 <?php else: ?>
 
-    <div class="card shadow-sm">
+    <div class="card shadow-sm d-none d-md-block">
         <div class="table-responsive">
 
             <table class="table table-hover align-middle mb-0">
@@ -158,6 +158,109 @@ require __DIR__ . '/../includes/header.php';
             </table>
 
         </div>
+    </div>
+
+    <!-- Mobile maintenance listing -->
+    <div class="d-md-none">
+
+        <div class="row g-3">
+
+            <?php foreach ($maintenanceRecords as $record): ?>
+
+                <div class="col-12">
+
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+
+                            <h3 class="h5 mb-1">
+                                <?= escape($record['category']) ?>
+                            </h3>
+
+                            <p class="text-body-secondary text-break mb-3">
+                                <?= escape((string) $record['year']) ?>
+                                <?= escape($record['make']) ?>
+                                <?= escape($record['model']) ?>
+                            </p>
+
+                            <div class="row g-3 mb-3">
+
+                                <div class="col-6">
+
+                                    <div class="small text-body-secondary">
+                                        Service Date
+                                    </div>
+
+                                    <div class="fw-semibold">
+                                        <?= escape(date('M j, Y', strtotime($record['service_date']))) ?>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <div class="small text-body-secondary">
+                                        Mileage
+                                    </div>
+
+                                    <div class="fw-semibold">
+                                        <?= number_format((int) $record['mileage']) ?> mi
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <div class="small text-body-secondary">
+                                        Cost
+                                    </div>
+
+                                    <div class="fs-5 fw-semibold">
+                                        $<?= number_format((float) $record['cost'], 2) ?>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <?php if (!empty($record['notes'])): ?>
+
+                                <div class="border-top pt-3 mb-3">
+
+                                    <div class="small text-body-secondary mb-1">
+                                        Notes
+                                    </div>
+
+                                    <p class="text-break mb-0">
+                                        <?= escape($record['notes']) ?>
+                                    </p>
+
+                                </div>
+
+                            <?php endif; ?>
+
+                            <div class="d-flex gap-2">
+
+                                <a href="/maintenance/edit.php?id=<?= (int) $record['maintenance_id'] ?>"
+                                class="btn btn-outline-primary flex-fill">
+                                    Edit
+                                </a>
+
+                                <a href="/maintenance/delete.php?id=<?= (int) $record['maintenance_id'] ?>"
+                                class="btn btn-outline-danger flex-fill">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
     </div>
 
 <?php endif; ?>

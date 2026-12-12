@@ -62,7 +62,7 @@ The application is being developed as the final portfolio project for CSC322 –
 - Reusable vehicle forms and server-side validation
 - Vehicle deletion confirmation with cascading maintenance record deletion
 - CSRF-protected vehicle creation, editing, and deletion
-- Responsive vehicle tables with formatted mileage values
+- Responsive vehicle listings with formatted mileage values
 
 ### Maintenance Management
 
@@ -85,12 +85,19 @@ The application is being developed as the final portfolio project for CSC322 –
 - Convenient access to vehicle creation, editing, and deletion
 - Direct navigation to vehicle management and maintenance history
 - Ownership-restricted database queries that display only the authenticated user's data
-- Responsive summary cards and vehicle table
+- Responsive summary cards and vehicle listings
 - Empty-state messaging for users without registered vehicles
 
-## Planned Features
+### Responsive Interface
 
-- Responsive interface for desktop and mobile devices
+- Desktop table layouts and mobile card-based vehicle listings
+- Reusable vehicle listing component shared by the dashboard and vehicle management pages
+- Mobile card-based maintenance history with formatted service details
+- Responsive layout transitions using Bootstrap breakpoints
+- Responsive navigation and small-screen spacing adjustments
+- Improved form and confirmation button layouts
+- Consistent dark theme across mobile, tablet, and desktop layouts
+- Responsive interface testing at multiple representative screen widths
 
 ### Potential Enhancements
 
@@ -155,6 +162,7 @@ vehicle-maintenance-tracker/
 │   ├── maintenance-form.php
 │   ├── maintenance.php
 │   ├── vehicle-form.php
+│   ├── vehicle-list.php
 │   └── vehicles.php
 ├── vehicles/
 │   ├── create.php

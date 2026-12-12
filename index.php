@@ -131,67 +131,7 @@ require __DIR__ . '/includes/header.php';
 
         <?php else: ?>
 
-            <div class="card shadow-sm">
-                <div class="table-responsive">
-
-                    <table class="table table-hover align-middle mb-0">
-
-                        <thead>
-                            <tr>
-                                <th scope="col">Year</th>
-                                <th scope="col">Make</th>
-                                <th scope="col">Model</th>
-                                <th scope="col">Mileage</th>
-                                <th scope="col" class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <?php foreach ($vehicles as $vehicle): ?>
-
-                                <tr>
-
-                                    <td>
-                                        <?= escape((string) $vehicle['year']) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= escape($vehicle['make']) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= escape($vehicle['model']) ?>
-                                    </td>
-
-                                    <td class="text-nowrap">
-                                        <?= number_format((int) $vehicle['mileage']) ?> mi
-                                    </td>
-
-                                    <td class="text-end text-nowrap">
-
-                                        <a href="/vehicles/edit.php?id=<?= (int) $vehicle['vehicle_id'] ?>"
-                                        class="btn btn-sm btn-outline-primary">
-                                            Edit
-                                        </a>
-
-                                        <a href="/vehicles/delete.php?id=<?= (int) $vehicle['vehicle_id'] ?>"
-                                        class="btn btn-sm btn-outline-danger">
-                                            Delete
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                            <?php endforeach; ?>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            </div>
+            <?php require __DIR__ . '/includes/vehicle-list.php'; ?>
 
         <?php endif; ?>
 
