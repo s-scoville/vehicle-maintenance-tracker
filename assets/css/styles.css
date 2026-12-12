@@ -42,3 +42,39 @@ a {
 footer {
     border-top: 1px solid var(--app-border);
 }
+
+/* Responsive layout refinements */
+.navbar-brand {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.card-body {
+    min-width: 0;
+}
+
+/* Small-screen layout adjustments */
+@media (max-width: 575.98px) {
+    .navbar-brand {
+        font-size: 1rem;
+        max-width: calc(100% - 70px);
+    }
+
+    main.container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
